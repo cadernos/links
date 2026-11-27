@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-11-04T15:27:15Z",
+  "updatedAt": "2026-11-27T17:28:45Z",
   "source": "https://cadernos.abralin.org/index.php/cadernos/announcement",
   "news": [
+    {
+      "date": "2026-11-26",
+      "title": "Open Science: What Sets CadLin Apart",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/86"
+    },
     {
       "date": "2026-11-04",
       "title": "Call: Polysynthesis in South America",
@@ -26,11 +31,6 @@
       "date": "2026-03-27",
       "title": "Call: Scientific Associations in Linguistics",
       "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/81"
-    },
-    {
-      "date": "2026-03-14",
-      "title": "Article published in Cadernos de Linguística receives the Abralin Award",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/80"
     }
   ]
 }
