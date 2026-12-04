@@ -1,7 +1,101 @@
 {
-  "updatedAt": "2026-11-16T17:03:35Z",
+  "updatedAt": "2026-12-04T15:58:21Z",
   "source": "https://cadernos.abralin.org/index.php/cadernos/oai",
   "articles": [
+    {
+      "date": "2026-12-03",
+      "title": "The Linguistic Thought of Antenor Nascentes (1886–1972) and the Luso-Brazilian Glotophoby: An Historiographic Analysis",
+      "authors": [
+        "Leonardo Ferreira Kaltner"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n5.id1013",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/1013",
+      "titles": {
+        "en": "The Linguistic Thought of Antenor Nascentes (1886–1972) and the Luso-Brazilian Glotophoby: An Historiographic Analysis",
+        "pt": "O pensamento linguístico de Antenor Nascentes (1886-1972) e a glotofobia luso-brasileira: uma análise historiográfica"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Rhotics and the Dialectal Configuration of Brazilian Portuguese: From Nascentes to the ALiB",
+      "authors": [
+        "Vanderci de Andrade Aguilera",
+        "Helen Cristina da Silva"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n8.id931",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/931",
+      "titles": {
+        "en": "Rhotics and the Dialectal Configuration of Brazilian Portuguese: From Nascentes to the ALiB",
+        "pt": "Os róticos e a configuração dialetal do Português Brasileiro: de Nascentes ao ALiB"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Reflections on the Development of a Linguistic Atlas in the Amazonian Context: Methodological Challenges of the Atlas Linguístico da Microrregião de Coari and the Atlas Linguístico-Etnográfico da Microrregião de Parintins",
+      "authors": [
+        "Ana Miles de Souza Belém",
+        "Geise Freitas de Oliveira"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n8.id918",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/918",
+      "titles": {
+        "en": "Reflections on the Development of a Linguistic Atlas in the Amazonian Context: Methodological Challenges of the Atlas Linguístico da Microrregião de Coari and the Atlas Linguístico-Etnográfico da Microrregião de Parintins",
+        "pt": "Reflexões sobre a elaboração de atlas linguístico no contexto amazonense: desafios metodológicos do Atlas Linguístico da Microrregião de Coari e do Atlas Linguístico-Etnográfico da Microrregião de Parintins"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Linguistic Atlases of the Pernambucan Dialect: Mapping Variation in Traditional Communities",
+      "authors": [
+        "Edmilson José de Sá"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n8.id884",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/884",
+      "titles": {
+        "en": "Linguistic Atlases of the Pernambucan Dialect: Mapping Variation in Traditional Communities",
+        "pt": "Atlas linguísticos de comunidades tradicionais de Pernambuco: dos caminhos metodológicos à síntese dos resultados"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Geometric Discursive Paths and the Geometry of Discourse: What Is Hidden in Semantic Mediations",
+      "authors": [
+        "Alexandre Menezes Barroso"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n1.id1038",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/1038",
+      "titles": {
+        "en": "Geometric Discursive Paths and the Geometry of Discourse: What Is Hidden in Semantic Mediations",
+        "pt": "Caminhos Discursivos Geométricos e a Geometria do Discurso: o que se oculta nas mediações semânticas"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Disinformation Narratives on Abortion Discussion: A Cognitive-Linguistic Analysis of an Opinion Article from Brasil Paralelo",
+      "authors": [
+        "Maria Luísa de Moura Azerêdo",
+        "Tiago de Aguiar Rodrigues"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n6.id965",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/965",
+      "titles": {
+        "en": "Disinformation Narratives on Abortion Discussion: A Cognitive-Linguistic Analysis of an Opinion Article from Brasil Paralelo",
+        "pt": "Narrativas de desinformação no debate sobre aborto: uma análise linguístico-cognitiva de um artigo de opinião da Brasil Paralelo"
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "title": "A Chameleon Linguist in the History of Brazilian Linguistics",
+      "authors": [
+        "Ronaldo de Oliveira Batista"
+      ],
+      "doi": "10.25189/2675-4916.2026.v7.n5.id899",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/899",
+      "titles": {
+        "en": "A Chameleon Linguist in the History of Brazilian Linguistics",
+        "pt": "Um linguista-camaleão na história da linguística brasileira"
+      }
+    },
     {
       "date": "2026-09-23",
       "title": "Manuel Said Ali’s Nova Grammatica Alleman (1894) and the New Methods for Modern Foreign Languages (in Opposition to Classical Languages) in Brazil",
@@ -42,101 +136,6 @@
       "titles": {
         "en": "The Influence of Prosodic-Acoustic Features in Automatic Speech Recognition of Two Inland Brazilian Dialects: A Pilot Study",
         "pt": "A influência de parâmetros prosódico-acústicos no reconhecimento automático de fala em dois dialetos do interior brasileiro"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "Speech Production in Child Language Development",
-      "authors": [
-        "Janaina Weissheimer",
-        "Natalia Mota"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n9.id971",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/971",
-      "titles": {
-        "en": "Speech Production in Child Language Development",
-        "pt": "Produção oral no desenvolvimento da linguagem infantil"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "Recent Advances in Neurobiological Domains: Statistical Learning and Predictive Processing for Language",
-      "authors": [
-        "Mirela Cunha Cardoso Ramacciotti"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n9.id979",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/979",
-      "titles": {
-        "en": "Recent Advances in Neurobiological Domains: Statistical Learning and Predictive Processing for Language",
-        "pt": "Avanços recentes em domínios neurobiológicos: aprendizagem estatística e processamento preditivo da linguagem"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "Geolinguistic Approaches to the Description of Brazilian Portuguese Varieties : Contactual, Migrational, and Historical-Social Aspects",
-      "authors": [
-        "Amanda Chofard",
-        "Greize Alves da Silva",
-        "Romário Duarte Sanches"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n8.id916",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/916",
-      "titles": {
-        "en": "Geolinguistic Approaches to the Description of Brazilian Portuguese Varieties : Contactual, Migrational, and Historical-Social Aspects",
-        "pt": "Abordagens geolinguísticas para descrição de variedades do português brasileiro: aspectos contatuais, migracionais e histórico-sociais"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "Gender, Race and Social Class in Decolonial Critical Discourse Studies",
-      "authors": [
-        "Izabel Magalhães"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n4.id888",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/888",
-      "titles": {
-        "en": "Gender, Race and Social Class in Decolonial Critical Discourse Studies",
-        "pt": "Gênero, raça e classe social nos estudos críticos decoloniais do discurso"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "Exploring Unitary Distributives in Classical Nahuatl: Key or Share Markers?",
-      "authors": [
-        "Rafael Herrera Jiménez",
-        "Julia Pozas Loyo"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n1.id922",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/922",
-      "titles": {
-        "en": "Exploring Unitary Distributives in Classical Nahuatl: Key or Share Markers?",
-        "pt": "Explorando os distributivos unitários no Náuatle clássico: marcadores de chave ou de parte distribuída?"
-      }
-    },
-    {
-      "date": "2026-09-21",
-      "title": "And the Flesh Was Made Word: On Language, Racial Violence, and Lived-Writing as the Creation of Self/Us",
-      "authors": [
-        "Fátima Lima"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n4.id890",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/890",
-      "titles": {
-        "en": "And the Flesh Was Made Word: On Language, Racial Violence, and Lived-Writing as the Creation of Self/Us",
-        "pt": "E a carne se fez verbo: linguagem, violência racial e a escrevivência como criação de si/nós"
-      }
-    },
-    {
-      "date": "2026-07-17",
-      "title": "The Portuguese Language Teaching in the History of Brazilian Linguistics",
-      "authors": [
-        "Leonardo Gueiros"
-      ],
-      "doi": "10.25189/2675-4916.2026.v7.n5.id1003",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/article/view/1003",
-      "titles": {
-        "en": "The Portuguese Language Teaching in the History of Brazilian Linguistics",
-        "pt": "O ensino de Língua Portuguesa na História da Linguística brasileira"
       }
     }
   ]
