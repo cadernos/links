@@ -123,7 +123,7 @@ A manutenção cotidiana não exige conhecimento dessas camadas.
 Se algo parecer errado:
 
 ### Artigo novo não apareceu
-Aguardar a próxima execução automática ou rodar manualmente a Action **Atualizar artigos e notícias** no GitHub.
+Conferir a publicação no OJS e aguardar a próxima execução automática. Se persistir, comunicar a coordenação, que pode rodar manualmente a Action **Atualizar artigos e notícias** no GitHub.
 
 ### Notícia nova não apareceu
 A mesma automação atualiza as notícias.
@@ -151,8 +151,12 @@ Boas situações para destaque:
 - mudança institucional relevante;
 - prazo ou evento que precise de visibilidade excepcional.
 
-Evitar destaques muito longos. O texto deve funcionar como chamada e levar o leitor ao conteúdo completo.
+Preferir chamadas informativas e equivalentes em PT e EN, de 60 a 100 caracteres quando possível, com limite de 240 por idioma. O texto deve funcionar como chamada e levar o leitor ao conteúdo completo.
 
 ## 10. Idioma das notícias
 
 A interface prioriza títulos localizados fornecidos pelo OJS. Para as notícias atuais fornecidas apenas em inglês, há traduções editoriais de apoio no `app.js`, vinculadas ao título original. Novas notícias sem título localizado ou tradução cadastrada preservam o título original; não são traduzidas automaticamente.
+
+## 11. Rotina editorial e manual HTML
+
+A equipe deve conferir o microsite ao menos semanalmente e após cada publicação ou remoção de destaque: pertinência do destaque, artigos, notícias, chamadas, links, PT/EN, apresentação móvel e oportunidades de destaque. Guilherme prepara chamadas, publica/remove sob delegação registrada e comunica falhas a Raul; Raul supervisiona rotinas novas; coordenação trata a infraestrutura. Registrar data, resultado, destaque, expiração e anomalias. O procedimento completo e o painel estão no [Manual operacional HTML, §2.1.1](https://cadernos.github.io/links/protocolo/normas/2/#s2-1-1). Toda instrução operacional autorizada deve refletir-se no manual web no mesmo ciclo; conferir publicação e não presumir sincronização automática.
