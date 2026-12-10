@@ -2,7 +2,7 @@ const i18n = {
   pt: {
     submit: 'SUBMETA ↗',
     featured: 'DESTAQUE', readMore: 'LEIA MAIS ↗',
-    recentArticles: 'ARTIGOS RECENTES', showMore: 'MOSTRAR MAIS ARTIGOS', showLess: 'MOSTRAR MENOS ARTIGOS', allArticles: 'VER TODOS OS ARTIGOS ↗',
+    recentArticles: 'ARTIGOS RECENTES', allArticles: 'VER TODOS OS ARTIGOS ↗',
     newsCalls: 'NOTÍCIAS & CHAMADAS', allNews: 'VER TODAS AS NOTÍCIAS ↗',
     journalSite: 'SITE DA REVISTA', newsletter: 'ASSINE A NEWSLETTER',
     footer: 'Um periódico da Associação Brasileira de Linguística · Abralin',
@@ -12,7 +12,7 @@ const i18n = {
   en: {
     submit: 'SUBMIT ↗',
     featured: 'FEATURED', readMore: 'READ MORE ↗',
-    recentArticles: 'RECENT ARTICLES', showMore: 'SHOW MORE ARTICLES', showLess: 'SHOW FEWER ARTICLES', allArticles: 'VIEW ALL ARTICLES ↗',
+    recentArticles: 'RECENT ARTICLES', allArticles: 'VIEW ALL ARTICLES ↗',
     newsCalls: 'NEWS & CALLS', allNews: 'VIEW ALL NEWS ↗',
     journalSite: 'JOURNAL WEBSITE', newsletter: 'SUBSCRIBE TO NEWSLETTER',
     footer: 'A journal of the Brazilian Linguistics Association · Abralin',
@@ -32,7 +32,7 @@ const social = [
   ['Substack', 'https://substack.com/@cadlin']
 ];
 let lang = localStorage.getItem('cadlin-lang') || (navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en');
-let articles = [], news = [], featured = null, articlesExpanded = false;
+let articles = [], news = [], featured = null;
 const $ = (sel) => document.querySelector(sel);
 const escapeHtml = (s = '') => String(s).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
 function safeHttpsUrl(value) { try { const u = new URL(String(value || '')); return u.protocol === 'https:' ? u.toString() : null; } catch { return null; } }
@@ -79,12 +79,9 @@ function newsUrlKey(value) {
   return u.hostname.toLowerCase().replace(/^www\./,'')+u.pathname.replace(/\/$/,'').replace(/\/index\.php(?=\/)/,'');
 }
 function renderArticles() {
-  const root=$('#articlesList'), toggle=$('#articlesToggle'), valid=articles.filter(a=>safeHttpsUrl(a.url)).slice(0,10);
-  toggle.hidden=valid.length<=5; toggle.setAttribute('aria-expanded',String(articlesExpanded));
-  toggle.querySelector('[data-i18n]').textContent=i18n[lang][articlesExpanded?'showLess':'showMore'];
-  toggle.querySelector('.toggle-arrow').textContent=articlesExpanded?'⌃':'⌄';
+  const root=$('#articlesList'), valid=articles.filter(a=>safeHttpsUrl(a.url)).slice(0,10);
   if (!valid.length) { root.innerHTML=`<div class="error-row">${escapeHtml(i18n[lang].articlesError)}</div>`; return; }
-  root.innerHTML=valid.map((a,i)=>`<a class="article-card" href="${escapeHtml(safeHttpsUrl(a.url))}" target="_blank" rel="noopener"${!articlesExpanded&&i>=5?' hidden':''}><time class="article-date" datetime="${escapeHtml(a.date||'')}">${escapeHtml(formatDate(a.date))}</time><span class="article-details"><span class="article-title">${escapeHtml(localizedTitle(a))}</span><span class="article-author">${escapeHtml((a.authors||[]).join(' · '))}</span></span><span class="article-arrow" aria-hidden="true">↗︎</span></a>`).join('');
+  root.innerHTML=valid.map(a=>`<a class="article-card" href="${escapeHtml(safeHttpsUrl(a.url))}" target="_blank" rel="noopener"><time class="article-date" datetime="${escapeHtml(a.date||'')}">${escapeHtml(formatDate(a.date))}</time><span class="article-details"><span class="article-title">${escapeHtml(localizedTitle(a))}</span><span class="article-author">${escapeHtml((a.authors||[]).join(' · '))}</span></span><span class="article-arrow" aria-hidden="true">↗︎</span></a>`).join('');
 }
 function renderNews() {
   const root=$('#newsList'), featuredKey=validFeatured(featured)?newsUrlKey(featured.url):'';
@@ -107,5 +104,4 @@ async function loadContent() {
 }
 async function init(){ applyTranslations(); renderSocial(); await Promise.all([loadFeatured(),loadContent()]); renderFeatured(); renderArticles(); renderNews(); }
 $('#langToggle').addEventListener('click',()=>{ lang=lang==='pt'?'en':'pt'; localStorage.setItem('cadlin-lang',lang); applyTranslations(); renderFeatured(); renderArticles(); renderNews(); });
-$('#articlesToggle').addEventListener('click',()=>{ articlesExpanded=!articlesExpanded; renderArticles(); });
 init();
