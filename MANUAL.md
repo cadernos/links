@@ -26,7 +26,7 @@ A equipe não precisa cadastrar artigos manualmente.
 
 O site consulta diariamente o próprio OJS da Cadernos de Linguística e atualiza automaticamente:
 
-- os **10 artigos mais recentes** (cinco inicialmente; os demais mediante expansão);
+- os **10 artigos mais recentes**, todos exibidos diretamente;
 - título;
 - autores;
 - DOI, quando disponível nos dados (não exibido no microsite);
