@@ -26,14 +26,14 @@ A equipe não precisa cadastrar artigos manualmente.
 
 O site consulta diariamente o próprio OJS da Cadernos de Linguística e atualiza automaticamente:
 
-- os **10 artigos mais recentes**;
+- os **10 artigos mais recentes** (cinco inicialmente; os demais mediante expansão);
 - título;
 - autores;
-- DOI, quando disponível;
+- DOI, quando disponível nos dados (não exibido no microsite);
 - data de publicação;
 - link para o artigo;
 - título em português/inglês quando o OAI-PMH fornece mais de uma versão;
-- notícias e chamadas recentes publicadas no site da revista.
+- notícias e chamadas recentes publicadas no site da revista (três visíveis, excluindo a notícia em destaque enquanto ativa).
 
 A atualização é feita por GitHub Actions. Quando o conteúdo não muda, nenhum commit desnecessário é criado.
 
@@ -79,7 +79,7 @@ Use quando o destaque tiver prazo, por exemplo:
 - prazo editorial;
 - campanha temporária.
 
-Se a data ficar vazia, o destaque permanece até ser substituído ou removido.
+Se a data ficar vazia, o destaque permanece até ser substituído ou removido. A data não é exibida publicamente.
 
 ## 5. Remover um destaque
 
@@ -152,3 +152,7 @@ Boas situações para destaque:
 - prazo ou evento que precise de visibilidade excepcional.
 
 Evitar destaques muito longos. O texto deve funcionar como chamada e levar o leitor ao conteúdo completo.
+
+## 10. Idioma das notícias
+
+A interface prioriza títulos localizados fornecidos pelo OJS. Para as notícias atuais fornecidas apenas em inglês, há traduções editoriais de apoio no `app.js`, vinculadas ao título original. Novas notícias sem título localizado ou tradução cadastrada preservam o título original; não são traduzidas automaticamente.
