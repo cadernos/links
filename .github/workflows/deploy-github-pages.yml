@@ -48,6 +48,19 @@ jobs:
             test -s "public/protocolo/${page}/index.html"
             grep -Fq 'design-v27.css' "public/protocolo/${page}/index.html"
           done
+          test -s public/protocolo/search-v162.js
+          for page in . roteiro situacoes app projetos prazos ajuda normas normas/1 normas/2 normas/3 normas/4 normas/5 normas/6 normas/7 normas/8 normas/completo; do
+            grep -Fq 'Norma v1.6.2' "public/protocolo/${page}/index.html"
+            grep -Fq 'search-v162.js' "public/protocolo/${page}/index.html"
+          done
+          grep -Fq 'CadLin_Autor_Ano' public/protocolo/normas/2/index.html
+          grep -Fq 'controle de similaridade após a primeira rodada' public/protocolo/normas/4/index.html
+          grep -Fq 'CadLin_Autor_Ano' public/protocolo/roteiro/index.html
+          grep -Fq 'Registrar similaridade:' public/protocolo/roteiro/index.html
+          grep -Fq 'CadLin_Autor_Ano' public/protocolo/normas/completo/index.html
+          grep -Fq 'controle de similaridade após a primeira rodada' public/protocolo/normas/completo/index.html
+          grep -Fq 'caso-entrada-avaliacao' public/protocolo/search-v162.js
+          grep -Fq 'caso-similaridade' public/protocolo/search-v162.js
           grep -Fq 'class="home-situation-list"' public/protocolo/index.html
           grep -q 'id="situacoes"' public/protocolo/situacoes/index.html
           grep -q 'id="gpt-desk"' public/protocolo/projetos/index.html
@@ -79,4 +92,15 @@ jobs:
           grep -q 'id="situacoes"' /tmp/cadlin-situacoes.html
           curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-projetos.html "${TARGET}projetos/"
           grep -q 'id="gpt-desk"' /tmp/cadlin-projetos.html
+          grep -Fq 'Norma v1.6.2' /tmp/cadlin-protocolo.html
+          grep -Fq 'search-v162.js' /tmp/cadlin-protocolo.html
+          grep -Fq 'CadLin_Autor_Ano' /tmp/cadlin-norma-2.html
+          curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-norma-4.html "${TARGET}normas/4/"
+          grep -Fq 'controle de similaridade após a primeira rodada' /tmp/cadlin-norma-4.html
+          curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-roteiro.html "${TARGET}roteiro/"
+          grep -Fq 'CadLin_Autor_Ano' /tmp/cadlin-roteiro.html
+          grep -Fq 'Registrar similaridade:' /tmp/cadlin-roteiro.html
+          curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-search.js "${TARGET}search-v162.js"
+          grep -Fq 'caso-entrada-avaliacao' /tmp/cadlin-search.js
+          grep -Fq 'caso-similaridade' /tmp/cadlin-search.js
           echo "Verificacao publica concluida com sucesso"
