@@ -1,25 +1,21 @@
 const i18n = {
   pt: {
-    submit: 'SUBMETA ↗', journalLabel: 'PERIÓDICO DIAMOND OPEN ACCESS · ABRALIN',
-    introTitle: 'Linguística aberta, rigorosa e acessível.',
-    introText: 'Acesso rápido às publicações, notícias, chamadas e redes de Cadernos de Linguística.',
-    featured: 'DESTAQUE', featuredLabel: 'EM DESTAQUE', readMore: 'ABRIR ↗',
-    recentArticles: 'PUBLICADOS RECENTEMENTE', allArticles: 'VER TODOS OS ARTIGOS ↗',
+    submit: 'SUBMETA ↗',
+    featured: 'DESTAQUE', readMore: 'LEIA MAIS ↗',
+    recentArticles: 'ARTIGOS RECENTES', showMore: 'MOSTRAR MAIS ARTIGOS', showLess: 'MOSTRAR MENOS ARTIGOS', allArticles: 'VER TODOS OS ARTIGOS ↗',
     newsCalls: 'NOTÍCIAS & CHAMADAS', allNews: 'VER TODAS AS NOTÍCIAS ↗',
-    submitPaper: 'SUBMETA SEU ARTIGO', journalSite: 'SITE DA REVISTA', newsletter: 'ASSINE A NEWSLETTER',
-    footer: 'Um periódico da Associação Brasileira de Linguística · Abralin', expires: 'ATÉ',
+    journalSite: 'SITE DA REVISTA', newsletter: 'ASSINE A NEWSLETTER',
+    footer: 'Um periódico da Associação Brasileira de Linguística · Abralin',
     loading: 'Carregando…', articlesError: 'Não foi possível carregar os artigos recentes.',
     newsError: 'Não foi possível carregar as notícias recentes.'
   },
   en: {
-    submit: 'SUBMIT ↗', journalLabel: 'DIAMOND OPEN ACCESS JOURNAL · ABRALIN',
-    introTitle: 'Open, rigorous and accessible linguistics.',
-    introText: 'Quick access to publications, news, calls and the social channels of Cadernos de Linguística.',
-    featured: 'FEATURED', featuredLabel: 'FEATURED', readMore: 'OPEN ↗',
-    recentArticles: 'RECENTLY PUBLISHED', allArticles: 'VIEW ALL ARTICLES ↗',
+    submit: 'SUBMIT ↗',
+    featured: 'FEATURED', readMore: 'READ MORE ↗',
+    recentArticles: 'RECENT ARTICLES', showMore: 'SHOW MORE ARTICLES', showLess: 'SHOW FEWER ARTICLES', allArticles: 'VIEW ALL ARTICLES ↗',
     newsCalls: 'NEWS & CALLS', allNews: 'VIEW ALL NEWS ↗',
-    submitPaper: 'SUBMIT YOUR PAPER', journalSite: 'JOURNAL WEBSITE', newsletter: 'SUBSCRIBE TO NEWSLETTER',
-    footer: 'A journal of the Brazilian Linguistics Association · Abralin', expires: 'UNTIL',
+    journalSite: 'JOURNAL WEBSITE', newsletter: 'SUBSCRIBE TO NEWSLETTER',
+    footer: 'A journal of the Brazilian Linguistics Association · Abralin',
     loading: 'Loading…', articlesError: 'Recent articles could not be loaded.',
     newsError: 'Recent news could not be loaded.'
   }
@@ -36,7 +32,7 @@ const social = [
   ['Substack', 'https://substack.com/@cadlin']
 ];
 let lang = localStorage.getItem('cadlin-lang') || (navigator.language?.toLowerCase().startsWith('pt') ? 'pt' : 'en');
-let articles = [], news = [], featured = null;
+let articles = [], news = [], featured = null, articlesExpanded = false;
 const $ = (sel) => document.querySelector(sel);
 const escapeHtml = (s = '') => String(s).replace(/[&<>'"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[ch]));
 function safeHttpsUrl(value) { try { const u = new URL(String(value || '')); return u.protocol === 'https:' ? u.toString() : null; } catch { return null; } }
@@ -47,11 +43,12 @@ function applyTranslations() {
   $('#langToggle').textContent = lang === 'pt' ? 'EN' : 'PT';
 }
 function renderSocial() { $('#socialLinks').innerHTML = social.map(([label,url]) => `<a class="social-link" href="${url}" target="_blank" rel="noopener"><span>${escapeHtml(label)}</span><span class="social-arrow" aria-hidden="true">↗︎</span></a>`).join(''); }
-function formatDate(dateValue, compact=false) {
+function formatDate(dateValue) {
   if (!dateValue) return '';
-  const d = new Date(`${dateValue}T12:00:00`); if (Number.isNaN(d.getTime())) return dateValue;
-  if (compact) { const month = new Intl.DateTimeFormat(lang==='pt'?'pt-BR':'en',{month:'short'}).format(d).replace('.','').toUpperCase(); return `${String(d.getDate()).padStart(2,'0')} _ ${month}`; }
-  return new Intl.DateTimeFormat(lang==='pt'?'pt-BR':'en',{day:'2-digit',month:'2-digit',year:'numeric'}).format(d);
+  const d = new Date(dateValue+'T12:00:00');
+  if (Number.isNaN(d.getTime())) return dateValue;
+  const month = new Intl.DateTimeFormat(lang==='pt'?'pt-BR':'en',{month:'short'}).format(d).replace('.', '').toUpperCase();
+  return String(d.getDate()).padStart(2,'0')+' '+month+' '+d.getFullYear();
 }
 function featuredText(item) {
   if (!item) return '';
@@ -62,17 +59,38 @@ function validFeatured(item) { if (!item || !featuredText(item) || !safeHttpsUrl
 function renderFeatured() {
   const section=$('#featuredSection'); if (!validFeatured(featured)) { section.hidden=true; return; }
   section.hidden=false; $('#featuredCard').href=safeHttpsUrl(featured.url); $('#featured-heading').textContent=featuredText(featured);
-  $('#featuredExpiry').textContent=featured.expiresAt ? `${i18n[lang].expires} ${formatDate(featured.expiresAt)}` : '';
+}
+// Editorial translations of current English-only OJS titles; prefer localized source data.
+const newsTranslationsPt = {
+  'CadLin awarded Utrecht University funding': 'CadLin recebe financiamento da Universidade de Utrecht',
+  'Open Science: What Sets CadLin Apart': 'Ciência aberta: o que distingue a CadLin',
+  'Call: Polysynthesis in South America': 'Chamada: polissíntese na América do Sul',
+  'Cadernos de Linguística joins the Open Journals Collective': 'Cadernos de Linguística integra o Open Journals Collective',
+  'Cadernos de Linguística approved to join the SciELO Brazil Collection': 'Cadernos de Linguística aprovada para integrar a Coleção SciELO Brasil',
+  'CadLin signs the Stockholm Declaration': 'CadLin assina a Declaração de Estocolmo'
+};
+function localizedNewsTitle(item) {
+  const titles = item.titles || {};
+  return titles[lang] || (lang==='pt' ? newsTranslationsPt[titles.en || item.title] : null) || localizedTitle(item);
+}
+function newsUrlKey(value) {
+  const safe = safeHttpsUrl(value); if (!safe) return '';
+  const u = new URL(safe);
+  return u.hostname.toLowerCase().replace(/^www\./,'')+u.pathname.replace(/\/$/,'').replace(/\/index\.php(?=\/)/,'');
 }
 function renderArticles() {
-  const root=$('#articlesList'), valid=articles.filter(a=>safeHttpsUrl(a.url));
+  const root=$('#articlesList'), toggle=$('#articlesToggle'), valid=articles.filter(a=>safeHttpsUrl(a.url)).slice(0,10);
+  toggle.hidden=valid.length<=5; toggle.setAttribute('aria-expanded',String(articlesExpanded));
+  toggle.querySelector('[data-i18n]').textContent=i18n[lang][articlesExpanded?'showLess':'showMore'];
+  toggle.querySelector('.toggle-arrow').textContent=articlesExpanded?'⌃':'⌄';
   if (!valid.length) { root.innerHTML=`<div class="error-row">${escapeHtml(i18n[lang].articlesError)}</div>`; return; }
-  root.innerHTML=valid.slice(0,10).map(a=>`<a class="article-card" href="${safeHttpsUrl(a.url)}" target="_blank" rel="noopener"><span class="article-date">${escapeHtml(formatDate(a.date,true))}</span><span><span class="article-title">${escapeHtml(localizedTitle(a))}</span><span class="article-author">${escapeHtml((a.authors||[]).join(' · '))}</span>${a.doi?`<span class="article-doi">${escapeHtml(a.doi)}</span>`:''}</span><span class="article-arrow" aria-hidden="true">↗︎</span></a>`).join('');
+  root.innerHTML=valid.map((a,i)=>`<a class="article-card" href="${escapeHtml(safeHttpsUrl(a.url))}" target="_blank" rel="noopener"${!articlesExpanded&&i>=5?' hidden':''}><time class="article-date" datetime="${escapeHtml(a.date||'')}">${escapeHtml(formatDate(a.date))}</time><span class="article-details"><span class="article-title">${escapeHtml(localizedTitle(a))}</span><span class="article-author">${escapeHtml((a.authors||[]).join(' · '))}</span></span><span class="article-arrow" aria-hidden="true">↗︎</span></a>`).join('');
 }
 function renderNews() {
-  const root=$('#newsList'), valid=news.filter(n=>safeHttpsUrl(n.url));
-  if (!valid.length) { root.innerHTML=`<div class="error-row">${escapeHtml(i18n[lang].newsError)}</div>`; return; }
-  root.innerHTML=valid.slice(0,3).map(n=>`<a class="news-card" href="${safeHttpsUrl(n.url)}" target="_blank" rel="noopener"><span class="news-date">${escapeHtml(formatDate(n.date))}</span><span class="news-title">${escapeHtml(localizedTitle(n))}</span><span aria-hidden="true">↗︎</span></a>`).join('');
+  const root=$('#newsList'), featuredKey=validFeatured(featured)?newsUrlKey(featured.url):'';
+  const available=news.filter(n=>safeHttpsUrl(n.url)), valid=available.filter(n=>!featuredKey||newsUrlKey(n.url)!==featuredKey);
+  if (!available.length) { root.innerHTML=`<div class="error-row">${escapeHtml(i18n[lang].newsError)}</div>`; return; }
+  root.innerHTML=valid.slice(0,3).map(n=>`<a class="news-card" href="${escapeHtml(safeHttpsUrl(n.url))}" target="_blank" rel="noopener"><time class="news-date" datetime="${escapeHtml(n.date||'')}">${escapeHtml(formatDate(n.date))}</time><span class="news-title">${escapeHtml(localizedNewsTitle(n))}</span><span class="news-arrow" aria-hidden="true">↗︎</span></a>`).join('');
 }
 async function loadFeatured() {
   try { const r=await fetch('./api/featured',{cache:'no-store'}); if (!r.ok) throw new Error(`API ${r.status}`); const json=await r.json(); featured=json.featured||null; }
@@ -89,4 +107,5 @@ async function loadContent() {
 }
 async function init(){ applyTranslations(); renderSocial(); await Promise.all([loadFeatured(),loadContent()]); renderFeatured(); renderArticles(); renderNews(); }
 $('#langToggle').addEventListener('click',()=>{ lang=lang==='pt'?'en':'pt'; localStorage.setItem('cadlin-lang',lang); applyTranslations(); renderFeatured(); renderArticles(); renderNews(); });
+$('#articlesToggle').addEventListener('click',()=>{ articlesExpanded=!articlesExpanded; renderArticles(); });
 init();
