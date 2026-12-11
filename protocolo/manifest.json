@@ -1,6 +1,6 @@
 {
-  "version": "2.8",
-  "date": "2026-12-10",
+  "version": "2.9",
+  "date": "2026-12-11",
   "source": "cadernos/links/protocolo",
   "pages": [
     "ajuda/index.html",
@@ -21,6 +21,6 @@
     "roteiro/index.html",
     "situacoes/index.html"
   ],
-  "normative_version": "1.6.3 proposta",
+  "normative_version": "1.6.4 proposta",
   "publication": "GitHub Pages deployment requires verification"
 }

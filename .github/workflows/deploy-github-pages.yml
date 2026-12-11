@@ -48,10 +48,10 @@ jobs:
             test -s "public/protocolo/${page}/index.html"
             grep -Fq 'design-v27.css' "public/protocolo/${page}/index.html"
           done
-          test -s public/protocolo/search-v163.js
+          test -s public/protocolo/search-v164.js
           for page in . roteiro situacoes app projetos prazos ajuda normas normas/1 normas/2 normas/3 normas/4 normas/5 normas/6 normas/7 normas/8 normas/completo; do
-            grep -Fq 'Norma v1.6.3' "public/protocolo/${page}/index.html"
-            grep -Fq 'search-v163.js' "public/protocolo/${page}/index.html"
+            grep -Fq 'Norma v1.6.4' "public/protocolo/${page}/index.html"
+            grep -Fq 'search-v164.js' "public/protocolo/${page}/index.html"
           done
           grep -Fq 'CadLin_Autor_Ano' public/protocolo/normas/2/index.html
           grep -Fq 'controle de similaridade após a primeira rodada' public/protocolo/normas/4/index.html
@@ -59,12 +59,15 @@ jobs:
           grep -Fq 'Registrar similaridade:' public/protocolo/roteiro/index.html
           grep -Fq 'CadLin_Autor_Ano' public/protocolo/normas/completo/index.html
           grep -Fq 'controle de similaridade após a primeira rodada' public/protocolo/normas/completo/index.html
-          grep -Fq 'caso-entrada-avaliacao' public/protocolo/search-v163.js
-          grep -Fq 'caso-similaridade' public/protocolo/search-v163.js
+          grep -Fq 'caso-entrada-avaliacao' public/protocolo/search-v164.js
+          grep -Fq 'caso-similaridade' public/protocolo/search-v164.js
           grep -Fq 'id="s2-1-1"' public/protocolo/normas/2/index.html
           grep -Fq 'id="s2-1-1"' public/protocolo/normas/completo/index.html
-          grep -Fq 'caso-microsite' public/protocolo/search-v163.js
+          grep -Fq 'caso-microsite' public/protocolo/search-v164.js
           grep -Fq 'Lay Summary' public/protocolo/normas/2/index.html
+          grep -Fq 'A conferência de rotina NÃO exige autorização prévia de Raul' public/protocolo/normas/2/index.html
+          grep -Fq 'author-comment' public/protocolo/normas/4/index.html
+          grep -Fq 'caso-avaliacao-aberta' public/protocolo/search-v164.js
           grep -Fq 'class="home-situation-list"' public/protocolo/index.html
           grep -q 'id="situacoes"' public/protocolo/situacoes/index.html
           grep -q 'id="gpt-desk"' public/protocolo/projetos/index.html
@@ -96,18 +99,21 @@ jobs:
           grep -q 'id="situacoes"' /tmp/cadlin-situacoes.html
           curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-projetos.html "${TARGET}projetos/"
           grep -q 'id="gpt-desk"' /tmp/cadlin-projetos.html
-          grep -Fq 'Norma v1.6.3' /tmp/cadlin-protocolo.html
-          grep -Fq 'search-v163.js' /tmp/cadlin-protocolo.html
+          grep -Fq 'Norma v1.6.4' /tmp/cadlin-protocolo.html
+          grep -Fq 'search-v164.js' /tmp/cadlin-protocolo.html
           grep -Fq 'CadLin_Autor_Ano' /tmp/cadlin-norma-2.html
           curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-norma-4.html "${TARGET}normas/4/"
           grep -Fq 'controle de similaridade após a primeira rodada' /tmp/cadlin-norma-4.html
           curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-roteiro.html "${TARGET}roteiro/"
           grep -Fq 'CadLin_Autor_Ano' /tmp/cadlin-roteiro.html
           grep -Fq 'Registrar similaridade:' /tmp/cadlin-roteiro.html
-          curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-search.js "${TARGET}search-v163.js"
+          curl --fail --location --silent --show-error --retry 8 --retry-delay 4 --retry-all-errors --output /tmp/cadlin-search.js "${TARGET}search-v164.js"
           grep -Fq 'caso-entrada-avaliacao' /tmp/cadlin-search.js
           grep -Fq 'caso-similaridade' /tmp/cadlin-search.js
           grep -Fq 'id="s2-1-1"' /tmp/cadlin-norma-2.html
           grep -Fq 'Lay Summary' /tmp/cadlin-norma-2.html
+          grep -Fq 'A conferência de rotina NÃO exige autorização prévia de Raul' /tmp/cadlin-norma-2.html
+          grep -Fq 'author-comment' /tmp/cadlin-norma-4.html
+          grep -Fq 'caso-avaliacao-aberta' /tmp/cadlin-search.js
           grep -Fq 'caso-microsite' /tmp/cadlin-search.js
           echo "Verificacao publica concluida com sucesso"
