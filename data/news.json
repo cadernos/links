@@ -1,7 +1,12 @@
 {
-  "updatedAt": "2026-12-07T20:47:48Z",
+  "updatedAt": "2026-12-17T14:23:36Z",
   "source": "https://cadernos.abralin.org/index.php/cadernos/announcement",
   "news": [
+    {
+      "date": "2026-12-17",
+      "title": "CadLin awarded OJC funding",
+      "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/88"
+    },
     {
       "date": "2026-12-07",
       "title": "CadLin awarded Utrecht University funding",
@@ -26,11 +31,6 @@
       "date": "2026-06-24",
       "title": "Cadernos de Linguística approved to join the SciELO Brazil Collection",
       "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/83"
-    },
-    {
-      "date": "2026-05-01",
-      "title": "CadLin signs the Stockholm Declaration",
-      "url": "https://cadernos.abralin.org/index.php/cadernos/announcement/view/82"
     }
   ]
 }
